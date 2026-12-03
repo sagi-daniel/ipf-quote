@@ -25,9 +25,19 @@ Kis WordPress-bővítmény: ajánlatkérő űrlap termékoldalra, shortcode-dal.
 | Attribútum | Alapérték     | Leírás                                                                                               |
 | ---------- | ------------- | ---------------------------------------------------------------------------------------------------- |
 | `product`  | az oldal címe | a termék neve; ez azonosítja a terméket a kérésben. Termékoldalon elhagyható.                        |
-| `variants` | üres          | választható kivitelek vesszővel elválasztva (legfeljebb 6); üresen a kivitelválasztó nem jelenik meg |
+| `variants` | üres          | választható kivitelek vesszővel elválasztva (legfeljebb 6), `felirat` vagy `kulcs:felirat` alakban; üresen a kivitelválasztó nem jelenik meg |
+| `lang`     | az oldal nyelve | csak felülírásra, pl. `en_US`; csak telepített nyelv fogadható el, egyébként az oldal nyelve marad |
 
 A CSS és a JS csak azon az oldalon töltődik be, ahol a shortcode szerepel.
+
+### Többnyelvű oldal (Polylang / WPML)
+
+- Az űrlap **az oldal nyelvén** jelenik meg (`determine_locale()`), külön beállítás nélkül; a fordítás: `languages/ipf-quote-en_US.po/.mo`. Új nyelvhez a `languages/ipf-quote.pot` alapján kell egy `ipf-quote-<locale>.po/.mo`.
+- Az űrlap a nyelvét elküldi, a szerver **ugyanazon a nyelven** válaszol (hibák, sikerüzenet), és a leadhez elmenti (admin: „Nyelv” oszlop).
+- A kivitelek nyelvenként fordíthatók, de a kulcsuk közös marad, így a dataLayer és az admin nyelvtől független:
+  - magyar oldal: `[ipf_ajanlatkeres variants="natur:Natúr,fekete:Fekete,kek:Kék"]`
+  - angol oldal: `[ipf_ajanlatkeres variants="natur:Natural,fekete:Black,kek:Blue"]`
+- A bővítmény csak a saját szövegtartományát tölti be a kért nyelven, mert a Polylang és a WPML a frontenden felülírja a `switch_to_locale()`-t.
 
 ## Mezők és döntések
 
@@ -122,7 +132,8 @@ Ha a névbe `<script>alert(1)</script>` kerül, a szerver kiszedi a tageket, az 
 - `WP_DEBUG` + `WP_DEBUG_LOG` melletti notice/warning-ellenőrzés (a helyi `wp-config.php`-ban ki van kapcsolva);
 - PHPCS/WPCS (nincs telepítve);
 - valódi mobileszköz és képernyőolvasó;
-- élő környezet (LiteSpeed-cache, Cloudflare) – csak leírásként, lent.
+- élő környezet (LiteSpeed-cache, Cloudflare) – csak leírásként, lent;
+- **Polylang**: helyben WPML van (beállítás nélkül), ezért a nyelvváltást a `lang` attribútummal teszteltem (magyar és angol tesztoldal: felület, kliens- és szerverüzenetek, sikerüzenet, admin). A Polylang automatikus nyelvfelismerése élesben ellenőrizendő.
 
 ## Ismert korlátok – ami az éles használathoz még hiányzik
 
@@ -136,7 +147,7 @@ Ha a névbe `<script>alert(1)</script>` kerül, a szerver kiszedi a tageket, az 
 - **Nincs értesítés és integráció:** nincs e-mail az értékesítőnek, nincs visszaigazolás a látogatónak, nincs CRM/webhook (a feladat szerint szándékosan).
 - **Adatkezelés:** az adatkezelési tájékoztató linkje a WP adatvédelmi oldalából jön (ha be van állítva). Adatmegőrzési idő és automatikus törlés nincs. A bővítmény eltávolításakor **az adatok megmaradnak** (üzleti adatok – tudatos döntés).
 - **Analitika:** a `dataLayer`-esemény elkészül, de GTM/GA4 nincs bekötve; élesben a meglévő Consent Mode szerint kell kezelni.
-- **Fordítás:** a forrásnyelv magyar (`ipf-quote` text domain); fordítási fájl nincs.
+- **Fordítás:** a forrásnyelv magyar (`ipf-quote` text domain, tudatos döntés); angol fordítás van (`en_US`), más nyelvhez a POT-ból kell fájlt készíteni.
 - **JavaScript nélkül** az űrlap nem küldhető el (üzenet jelzi); a `method="post"` miatt ilyenkor sem kerül személyes adat az URL-be.
 - **Jogosultság:** a leadeket minden Szerkesztő (Editor) szerepkörű felhasználó látja (`capability_type => post`); élesben saját jogosultság javasolt.
 - **Kódstílus:** WPCS szerint készült, de PHPCS nem futott.

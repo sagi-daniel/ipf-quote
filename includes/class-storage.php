@@ -17,7 +17,7 @@ final class Storage {
 	public const POST_TYPE = 'ipf_quote';
 
 	/** Stored meta keys (without the "_ipf_" prefix) in display order. */
-	private const META_KEYS = array( 'ref', 'product', 'variant', 'pallets', 'wrapping', 'load', 'name', 'company', 'email', 'phone', 'callback', 'page_url', 'consent_at' );
+	private const META_KEYS = array( 'ref', 'lang', 'product', 'variant', 'variant_key', 'pallets', 'wrapping', 'load', 'name', 'company', 'email', 'phone', 'callback', 'page_url', 'consent_at' );
 
 	/**
 	 * Registers the private CPT. Visible in the admin, never on the front end or in REST.
@@ -111,6 +111,7 @@ final class Storage {
 			'ipf_estimate' => __( 'Becsült fólia / hó', 'ipf-quote' ),
 			'ipf_wrapping' => __( 'Fóliázás', 'ipf-quote' ),
 			'ipf_variant'  => __( 'Kivitel', 'ipf-quote' ),
+			'ipf_lang'     => __( 'Nyelv', 'ipf-quote' ),
 			'date'         => $columns['date'] ?? __( 'Dátum', 'ipf-quote' ),
 		);
 	}
@@ -129,6 +130,7 @@ final class Storage {
 			'ipf_pallets'  => 'pallets',
 			'ipf_wrapping' => 'wrapping',
 			'ipf_variant'  => 'variant',
+			'ipf_lang'     => 'lang',
 		);
 		if ( isset( $map[ $column ] ) ) {
 			echo esc_html( self::display_value( $map[ $column ], (string) get_post_meta( $post_id, '_ipf_' . $map[ $column ], true ) ) );
@@ -148,19 +150,21 @@ final class Storage {
 	 */
 	public static function render_meta_box( \WP_Post $post ): void {
 		$labels = array(
-			'ref'        => __( 'Azonosító', 'ipf-quote' ),
-			'product'    => __( 'Termék', 'ipf-quote' ),
-			'variant'    => __( 'Kivitel', 'ipf-quote' ),
-			'pallets'    => __( 'Havi raklapszám', 'ipf-quote' ),
-			'wrapping'   => __( 'Fóliázás módja', 'ipf-quote' ),
-			'load'       => __( 'Rakomány', 'ipf-quote' ),
-			'name'       => __( 'Név', 'ipf-quote' ),
-			'company'    => __( 'Cég', 'ipf-quote' ),
-			'email'      => __( 'E-mail', 'ipf-quote' ),
-			'phone'      => __( 'Telefon', 'ipf-quote' ),
-			'callback'   => __( 'Visszahívást igényel', 'ipf-quote' ),
-			'page_url'   => __( 'Forrásoldal', 'ipf-quote' ),
-			'consent_at' => __( 'Hozzájárulás időpontja (UTC)', 'ipf-quote' ),
+			'ref'         => __( 'Azonosító', 'ipf-quote' ),
+			'lang'        => __( 'Nyelv', 'ipf-quote' ),
+			'product'     => __( 'Termék', 'ipf-quote' ),
+			'variant'     => __( 'Kivitel', 'ipf-quote' ),
+			'variant_key' => __( 'Kivitel azonosítója', 'ipf-quote' ),
+			'pallets'     => __( 'Havi raklapszám', 'ipf-quote' ),
+			'wrapping'    => __( 'Fóliázás módja', 'ipf-quote' ),
+			'load'        => __( 'Rakomány', 'ipf-quote' ),
+			'name'        => __( 'Név', 'ipf-quote' ),
+			'company'     => __( 'Cég', 'ipf-quote' ),
+			'email'       => __( 'E-mail', 'ipf-quote' ),
+			'phone'       => __( 'Telefon', 'ipf-quote' ),
+			'callback'    => __( 'Visszahívást igényel', 'ipf-quote' ),
+			'page_url'    => __( 'Forrásoldal', 'ipf-quote' ),
+			'consent_at'  => __( 'Hozzájárulás időpontja (UTC)', 'ipf-quote' ),
 		);
 
 		echo '<table class="widefat striped"><tbody>';
@@ -190,7 +194,7 @@ final class Storage {
 		}
 		printf(
 			'</tbody></table><p class="description">%s</p>',
-			esc_html__( 'Iparági ökölszabály alapján (gépi előnyújtással 150–250 g, előnyújtás nélkül 350–450 g, raklaponként). Tájékoztató érték; a pontos fogyást a tekercs mérése adja.', 'ipf-quote' )
+			esc_html__( 'Iparági ökölszabály alapján (gépi előnyújtással 150–250 g, előnyújtás nélkül 350–450 g raklaponként). Tájékoztató érték; a pontos fogyást a tekercs mérése adja.', 'ipf-quote' )
 		);
 	}
 

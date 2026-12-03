@@ -31,6 +31,7 @@ $uid = $view['uid'];
 		<input type="hidden" name="variants" value="<?php echo esc_attr( $view['variants_csv'] ); ?>">
 		<input type="hidden" name="sig" value="<?php echo esc_attr( $view['signature'] ); ?>">
 		<input type="hidden" name="ipf_nonce" value="<?php echo esc_attr( $view['nonce'] ); ?>">
+		<input type="hidden" name="ipf_locale" value="<?php echo esc_attr( $view['locale'] ); ?>">
 
 		<div class="ipf-quote__hp" aria-hidden="true">
 			<label for="<?php echo esc_attr( $uid ); ?>-website"><?php esc_html_e( 'Weboldal (hagyja üresen)', 'ipf-quote' ); ?></label>

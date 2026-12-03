@@ -129,21 +129,46 @@ final class Fields {
 	}
 
 	/**
-	 * Parses the shortcode `variants` attribute into slug => label pairs.
+	 * Parses the shortcode `variants` attribute into key => label pairs.
+	 * Items are "Label" (key derived from the label) or "key:Label" (stable key across languages).
 	 *
-	 * @param string $csv Comma separated labels, e.g. "Natúr,Fekete,Kék".
+	 * @param string $csv E.g. "Natúr,Fekete,Kék" or "natur:Natural,fekete:Black,kek:Blue".
 	 * @return array<string, string>
 	 */
 	public static function parse_variants( string $csv ): array {
 		$variants = array();
-		foreach ( explode( ',', $csv ) as $label ) {
-			$label = sanitize_text_field( $label );
-			$slug  = sanitize_title( $label );
-			if ( '' !== $slug && self::VARIANT_ANY !== $slug ) {
-				$variants[ $slug ] = $label;
+		foreach ( explode( ',', $csv ) as $item ) {
+			$parts = explode( ':', $item, 2 );
+			$label = sanitize_text_field( $parts[1] ?? $parts[0] );
+			$key   = sanitize_title( isset( $parts[1] ) ? $parts[0] : $label );
+			if ( '' !== $key && '' !== $label && self::VARIANT_ANY !== $key ) {
+				$variants[ $key ] = $label;
 			}
 		}
 		return array_slice( $variants, 0, 6, true );
+	}
+
+	/**
+	 * Canonical "key:Label,..." form of parsed variants (signed and sent with the form).
+	 *
+	 * @param array<string, string> $variants Key => label.
+	 */
+	public static function variants_to_csv( array $variants ): string {
+		$items = array();
+		foreach ( $variants as $key => $label ) {
+			$items[] = $key . ':' . $label;
+		}
+		return implode( ',', $items );
+	}
+
+	/**
+	 * Returns the locale if WordPress has it installed (en_US is built in), otherwise ''.
+	 *
+	 * @param string $locale Requested locale, e.g. "en_US".
+	 */
+	public static function valid_locale( string $locale ): string {
+		$locale = sanitize_text_field( $locale );
+		return in_array( $locale, array_merge( array( 'en_US' ), get_available_languages() ), true ) ? $locale : '';
 	}
 
 	/**

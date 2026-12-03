@@ -47,6 +47,20 @@ final class Rest {
 	 * @param \WP_REST_Request $request Incoming request.
 	 */
 	public static function handle( \WP_REST_Request $request ): \WP_REST_Response {
+		// REST requests carry no page language: answer in the form's language (whitelisted).
+		$locale = Fields::valid_locale( (string) $request->get_param( 'ipf_locale' ) );
+		$locale = '' !== $locale ? $locale : determine_locale();
+
+		return Plugin::with_locale( $locale, static fn() => self::process( $request, $locale ) );
+	}
+
+	/**
+	 * Verifies, validates and stores a submission in the active locale.
+	 *
+	 * @param \WP_REST_Request $request Incoming request.
+	 * @param string           $locale  Locale of the form.
+	 */
+	private static function process( \WP_REST_Request $request, string $locale ): \WP_REST_Response {
 		$messages = Fields::messages();
 
 		$nonce = (string) $request->get_param( 'ipf_nonce' );
@@ -61,7 +75,7 @@ final class Rest {
 
 		// Product context must match the signature issued at render time.
 		$product      = sanitize_text_field( (string) $request->get_param( 'product' ) );
-		$variants_csv = implode( ',', Fields::parse_variants( (string) $request->get_param( 'variants' ) ) );
+		$variants_csv = Fields::variants_to_csv( Fields::parse_variants( (string) $request->get_param( 'variants' ) ) );
 		$signature    = (string) $request->get_param( 'sig' );
 		if ( '' === $product || ! hash_equals( Shortcode::sign( $product, $variants_csv ), $signature ) ) {
 			return self::error( 422, 'ipf_quote_invalid_context', $messages['context'] );
@@ -78,18 +92,20 @@ final class Rest {
 
 		$ref = Storage::insert(
 			array(
-				'product'    => $product,
-				'variant'    => $variants[ $data['variant'] ] ?? $data['variant'],
-				'pallets'    => $data['pallets'],
-				'wrapping'   => $data['wrapping'],
-				'load'       => $data['load'],
-				'name'       => $data['name'],
-				'company'    => $data['company'],
-				'email'      => $data['email'],
-				'phone'      => $data['phone'],
-				'callback'   => $callback ? '1' : '0',
-				'page_url'   => self::same_site_referer( $request ),
-				'consent_at' => gmdate( 'Y-m-d H:i:s' ),
+				'product'     => $product,
+				'variant'     => $variants[ $data['variant'] ] ?? $data['variant'],
+				'variant_key' => $data['variant'],
+				'pallets'     => $data['pallets'],
+				'wrapping'    => $data['wrapping'],
+				'load'        => $data['load'],
+				'name'        => $data['name'],
+				'company'     => $data['company'],
+				'email'       => $data['email'],
+				'phone'       => $data['phone'],
+				'callback'    => $callback ? '1' : '0',
+				'page_url'    => self::same_site_referer( $request ),
+				'consent_at'  => gmdate( 'Y-m-d H:i:s' ),
+				'lang'        => $locale,
 			)
 		);
 

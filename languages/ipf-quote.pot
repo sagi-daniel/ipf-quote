@@ -1,0 +1,435 @@
+# Copyright (C) 2026 Sági Dániel
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: IPF Ajánlatkérő 1.0.1\n"
+"Report-Msgid-Bugs-To: \n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-12-03T21:35:20+00:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: ipf-quote\n"
+
+#. Plugin Name of the plugin
+#: ipf-quote.php
+msgid "IPF Ajánlatkérő"
+msgstr ""
+
+#. Description of the plugin
+#: ipf-quote.php
+msgid "Ajánlatkérő űrlap termékoldalakra, shortcode-dal: [ipf_ajanlatkeres variants=\"Natúr,Fekete,Kék\"]."
+msgstr ""
+
+#. Author of the plugin
+#: ipf-quote.php
+msgid "Sági Dániel"
+msgstr ""
+
+#: includes/class-estimate.php:82
+msgid "Nem becsülhető"
+msgstr ""
+
+#: includes/class-estimate.php:86
+msgid "Visszahívás szükséges – telefonon kérdezze meg a havi raklapszámot."
+msgstr ""
+
+#. translators: 1: max orders per year, 2: minimum order in kg
+#: includes/class-estimate.php:96
+#, php-format
+msgid "Alkalmi vevő – évente legfeljebb kb. %1$d rendelés (min. %2$d kg); évente egyszer is vásárolhat, ne engedjük el."
+msgstr ""
+
+#: includes/class-estimate.php:98
+msgid "Nagy volumen – kiemelt, gyors kapcsolatfelvétel."
+msgstr ""
+
+#: includes/class-estimate.php:100
+msgid "Rendszeres vevő – havi vagy negyedéves rendelés."
+msgstr ""
+
+#. translators: %s: kg
+#: includes/class-estimate.php:117
+#, php-format
+msgid "%s kg felett"
+msgstr ""
+
+#. translators: %s: kg
+#: includes/class-estimate.php:121
+#, php-format
+msgid "legfeljebb %s kg"
+msgstr ""
+
+#. translators: 1: min kg, 2: max kg
+#: includes/class-estimate.php:124
+#, php-format
+msgid "%1$s–%2$s kg"
+msgstr ""
+
+#: includes/class-fields.php:32
+msgid "Nagyjából hány raklapot fóliáznak egy hónapban?"
+msgstr ""
+
+#: includes/class-fields.php:34
+msgid "Elég egy becslés: napi 5 raklap ≈ havi 100. Kis mennyiségre is szívesen adunk ajánlatot."
+msgstr ""
+
+#: includes/class-fields.php:37
+msgid "100 alatt (napi 5 alatt)"
+msgstr ""
+
+#: includes/class-fields.php:38
+msgid "100–500 (napi 5–25)"
+msgstr ""
+
+#: includes/class-fields.php:39
+msgid "500–2000 (napi 25–100)"
+msgstr ""
+
+#: includes/class-fields.php:40
+msgid "2000 felett (napi 100 felett)"
+msgstr ""
+
+#: includes/class-fields.php:41
+#: includes/class-fields.php:50
+#: includes/class-fields.php:60
+#: includes/views/form.php:55
+msgid "Nem tudom"
+msgstr ""
+
+#: includes/class-fields.php:45
+msgid "Hogyan fóliáznak most?"
+msgstr ""
+
+#: includes/class-fields.php:48
+msgid "Félautomata (forgóasztalos) géppel"
+msgstr ""
+
+#: includes/class-fields.php:49
+msgid "Automata soros géppel"
+msgstr ""
+
+#: includes/class-fields.php:54
+msgid "Milyen a rakomány?"
+msgstr ""
+
+#: includes/class-fields.php:57
+msgid "Könnyű (300 kg alatt)"
+msgstr ""
+
+#: includes/class-fields.php:58
+msgid "Közepes (300–800 kg)"
+msgstr ""
+
+#: includes/class-fields.php:59
+msgid "Nehéz (800 kg felett)"
+msgstr ""
+
+#: includes/class-fields.php:74
+#: includes/class-storage.php:161
+msgid "Név"
+msgstr ""
+
+#: includes/class-fields.php:81
+msgid "Cégnév"
+msgstr ""
+
+#: includes/class-fields.php:88
+msgid "E-mail-cím"
+msgstr ""
+
+#: includes/class-fields.php:95
+msgid "Telefonszám"
+msgstr ""
+
+#: includes/class-fields.php:111
+msgid "Válassza ki a havi raklapszámot – ha nem tudja, a „Nem tudom” is jó."
+msgstr ""
+
+#: includes/class-fields.php:112
+msgid "Válassza ki, hogyan fóliáznak most – ha nem tudja, a „Nem tudom” is jó."
+msgstr ""
+
+#: includes/class-fields.php:113
+msgid "Érvénytelen választás."
+msgstr ""
+
+#: includes/class-fields.php:114
+msgid "Érvénytelen kivitel."
+msgstr ""
+
+#: includes/class-fields.php:115
+msgid "Adja meg a nevét."
+msgstr ""
+
+#: includes/class-fields.php:116
+msgid "Adja meg a cég nevét."
+msgstr ""
+
+#: includes/class-fields.php:117
+msgid "Adja meg az e-mail-címét."
+msgstr ""
+
+#: includes/class-fields.php:118
+msgid "Az e-mail-cím formátuma nem megfelelő (pl. nev@ceg.hu)."
+msgstr ""
+
+#: includes/class-fields.php:119
+msgid "A telefonszám csak számjegyet, szóközt és + ( ) - / jelet tartalmazhat."
+msgstr ""
+
+#: includes/class-fields.php:120
+msgid "Ebben a mezőben ne adjon meg webcímet."
+msgstr ""
+
+#: includes/class-fields.php:121
+msgid "A megadott szöveg túl hosszú."
+msgstr ""
+
+#: includes/class-fields.php:122
+msgid "Az ajánlatkéréshez fogadja el az adatkezelési tájékoztatót."
+msgstr ""
+
+#: includes/class-fields.php:123
+msgid "Kérjük, javítsa a megjelölt mezőket."
+msgstr ""
+
+#: includes/class-fields.php:124
+msgid "Az űrlap adatai sérültek. Kérjük, töltse újra az oldalt."
+msgstr ""
+
+#: includes/class-fields.php:125
+msgid "A munkamenet lejárt. Kérjük, töltse újra az oldalt, és küldje el ismét."
+msgstr ""
+
+#: includes/class-fields.php:126
+msgid "A küldés nem sikerült. Az adatai megmaradtak – kérjük, próbálja újra."
+msgstr ""
+
+#: includes/class-fields.php:127
+msgid "Köszönjük, ajánlatkérését megkaptuk."
+msgstr ""
+
+#. translators: %s: reference number
+#: includes/class-rest.php:124
+#, php-format
+msgid "Köszönjük! Ajánlatkérését %s azonosítóval rögzítettük. Mivel néhány kérdésre „Nem tudom” volt a válasz, szaktanácsadó kollégánk munkaidőben visszahívja, és együtt kiválasztják a megfelelő fóliát."
+msgstr ""
+
+#. translators: %s: reference number
+#: includes/class-rest.php:126
+#, php-format
+msgid "Köszönjük! Ajánlatkérését %s azonosítóval rögzítettük. Kollégánk hamarosan felveszi Önnel a kapcsolatot."
+msgstr ""
+
+#: includes/class-shortcode.php:101
+msgid "Ismeretlen termék"
+msgstr ""
+
+#: includes/class-shortcode.php:123
+msgid "Küldés folyamatban…"
+msgstr ""
+
+#: includes/class-storage.php:30
+#: includes/class-storage.php:32
+msgid "Ajánlatkérések"
+msgstr ""
+
+#: includes/class-storage.php:31
+#: includes/class-storage.php:70
+msgid "Ajánlatkérés"
+msgstr ""
+
+#: includes/class-storage.php:33
+msgid "Ajánlatkérés részletei"
+msgstr ""
+
+#: includes/class-storage.php:34
+msgid "Keresés az ajánlatkérések között"
+msgstr ""
+
+#: includes/class-storage.php:35
+msgid "Még nincs ajánlatkérés."
+msgstr ""
+
+#: includes/class-storage.php:108
+#: includes/class-storage.php:153
+msgid "Azonosító"
+msgstr ""
+
+#: includes/class-storage.php:109
+#: includes/class-storage.php:162
+msgid "Cég"
+msgstr ""
+
+#: includes/class-storage.php:110
+msgid "Raklap / hó"
+msgstr ""
+
+#: includes/class-storage.php:111
+msgid "Becsült fólia / hó"
+msgstr ""
+
+#: includes/class-storage.php:112
+msgid "Fóliázás"
+msgstr ""
+
+#: includes/class-storage.php:113
+#: includes/class-storage.php:156
+#: includes/views/form.php:45
+msgid "Kivitel"
+msgstr ""
+
+#: includes/class-storage.php:114
+#: includes/class-storage.php:154
+msgid "Nyelv"
+msgstr ""
+
+#: includes/class-storage.php:115
+msgid "Dátum"
+msgstr ""
+
+#: includes/class-storage.php:145
+msgid "Ajánlatkérés adatai"
+msgstr ""
+
+#: includes/class-storage.php:155
+msgid "Termék"
+msgstr ""
+
+#: includes/class-storage.php:157
+msgid "Kivitel azonosítója"
+msgstr ""
+
+#: includes/class-storage.php:158
+msgid "Havi raklapszám"
+msgstr ""
+
+#: includes/class-storage.php:159
+msgid "Fóliázás módja"
+msgstr ""
+
+#: includes/class-storage.php:160
+msgid "Rakomány"
+msgstr ""
+
+#: includes/class-storage.php:163
+msgid "E-mail"
+msgstr ""
+
+#: includes/class-storage.php:164
+msgid "Telefon"
+msgstr ""
+
+#: includes/class-storage.php:165
+msgid "Visszahívást igényel"
+msgstr ""
+
+#: includes/class-storage.php:166
+msgid "Forrásoldal"
+msgstr ""
+
+#: includes/class-storage.php:167
+msgid "Hozzájárulás időpontja (UTC)"
+msgstr ""
+
+#: includes/class-storage.php:184
+msgid "Előkalkuláció az értékesítőnek"
+msgstr ""
+
+#: includes/class-storage.php:188
+msgid "Becsült fóliaigény / hó"
+msgstr ""
+
+#: includes/class-storage.php:189
+msgid "Becsült fóliaigény / év"
+msgstr ""
+
+#: includes/class-storage.php:190
+msgid "Besorolás"
+msgstr ""
+
+#: includes/class-storage.php:197
+msgid "Iparági ökölszabály alapján (gépi előnyújtással 150–250 g, előnyújtás nélkül 350–450 g raklaponként). Tájékoztató érték; a pontos fogyást a tekercs mérése adja."
+msgstr ""
+
+#: includes/class-storage.php:224
+msgid "Nem tudja (javaslatot kér)"
+msgstr ""
+
+#: includes/class-storage.php:225
+msgid "Igen"
+msgstr ""
+
+#: includes/class-storage.php:225
+msgid "Nem"
+msgstr ""
+
+#: includes/views/form.php:17
+msgid "Kérjen ajánlatot"
+msgstr ""
+
+#: includes/views/form.php:18
+msgid "Nem kell ismernie a fólia vastagságát – néhány egyszerű kérdés alapján kollégánk javasolja a megfelelő fóliát."
+msgstr ""
+
+#: includes/views/form.php:21
+msgid "Az ajánlatkérés küldéséhez engedélyezze a JavaScriptet a böngészőjében."
+msgstr ""
+
+#: includes/views/form.php:27
+msgid "Termék:"
+msgstr ""
+
+#: includes/views/form.php:37
+msgid "Weboldal (hagyja üresen)"
+msgstr ""
+
+#: includes/views/form.php:45
+#: includes/views/form.php:68
+#: includes/views/form.php:109
+msgid "(nem kötelező)"
+msgstr ""
+
+#: includes/views/form.php:63
+msgid "Néhány adat a pontos ajánlathoz"
+msgstr ""
+
+#: includes/views/form.php:68
+#: includes/views/form.php:109
+msgid "(kötelező)"
+msgstr ""
+
+#: includes/views/form.php:87
+msgid "Válasszon…"
+msgstr ""
+
+#: includes/views/form.php:102
+msgid "Kapcsolattartó"
+msgstr ""
+
+#: includes/views/form.php:123
+msgid "Ha megadja, kollégánk telefonon is egyeztet."
+msgstr ""
+
+#. translators: %s: privacy policy link
+#: includes/views/form.php:138
+#, php-format
+msgid "Elfogadom az %s (kötelező)"
+msgstr ""
+
+#: includes/views/form.php:139
+msgid "adatkezelési tájékoztatót"
+msgstr ""
+
+#: includes/views/form.php:143
+msgid "Elfogadom az adatkezelési tájékoztatót (kötelező)"
+msgstr ""
+
+#: includes/views/form.php:150
+#: includes/views/form.php:156
+msgid "Ajánlatot kérek"
+msgstr ""

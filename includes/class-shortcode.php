@@ -67,10 +67,26 @@ final class Shortcode {
 			array(
 				'product'  => '',
 				'variants' => '',
+				'lang'     => '', // Optional override, e.g. "en_US"; default: the page language.
 			),
 			is_array( $atts ) ? $atts : array(),
 			self::TAG
 		);
+
+		// Language: the page locale (set by Polylang/WPML), or a valid "lang" override.
+		$locale = Fields::valid_locale( (string) $atts['lang'] );
+		$locale = '' !== $locale ? $locale : determine_locale();
+
+		return (string) Plugin::with_locale( $locale, static fn() => self::render_form( $atts, $locale ) );
+	}
+
+	/**
+	 * Builds the form in the already active locale.
+	 *
+	 * @param array<string, string> $atts   Normalised shortcode attributes.
+	 * @param string                $locale Locale of the form, sent back with the submission.
+	 */
+	private static function render_form( array $atts, string $locale ): string {
 
 		// Without a product attribute the current page (product page) title identifies the product.
 		$product = sanitize_text_field( '' !== $atts['product'] ? $atts['product'] : html_entity_decode( wp_strip_all_tags( get_the_title() ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
@@ -78,7 +94,7 @@ final class Shortcode {
 			$product = __( 'Ismeretlen termék', 'ipf-quote' );
 		}
 		$variants     = Fields::parse_variants( (string) $atts['variants'] );
-		$variants_csv = implode( ',', $variants );
+		$variants_csv = Fields::variants_to_csv( $variants );
 
 		wp_enqueue_style( self::HANDLE );
 		wp_enqueue_script( self::HANDLE );
@@ -92,6 +108,7 @@ final class Shortcode {
 			'variants_csv' => $variants_csv,
 			'signature'    => self::sign( $product, $variants_csv ),
 			'nonce'        => wp_create_nonce( self::NONCE_ACTION ),
+			'locale'       => $locale,
 			'config'       => array(
 				'endpoint'  => rest_url( Rest::NAMESPACE . Rest::ROUTE ),
 				'restNonce' => wp_create_nonce( 'wp_rest' ),
