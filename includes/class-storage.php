@@ -190,7 +190,7 @@ final class Storage {
 		}
 		printf(
 			'</tbody></table><p class="description">%s</p>',
-			esc_html__( 'Iparági ökölszabály alapján (gépi előnyújtással 150–250 g, előnyújtás nélkül 350–450 g, kézzel 450–600 g raklaponként). Tájékoztató érték; a pontos fogyást a tekercs mérése adja.', 'ipf-quote' )
+			esc_html__( 'Iparági ökölszabály alapján (gépi előnyújtással 150–250 g, előnyújtás nélkül 350–450 g, raklaponként). Tájékoztató érték; a pontos fogyást a tekercs mérése adja.', 'ipf-quote' )
 		);
 	}
 

@@ -13,9 +13,8 @@ defined( 'ABSPATH' ) || exit;
  * Estimates monthly / yearly stretch film demand in kg from the answers, and a lead tier.
  *
  * Assumptions (industry rules of thumb, to be validated by the sales team):
- *  - film per pallet: pre-stretch machine 150–250 g, machine without pre-stretch 350–450 g,
- *    hand wrapping 450–600 g;
- *  - heavier or sharp-edged loads need roughly 25% more film, light loads ~20% less.
+ *  - film per pallet: pre-stretch machine 150–250 g, machine without pre-stretch 350–450 g;
+ *  - heavy loads need roughly 25% more film, light loads ~20% less.
  * The estimate is computed at display time, so changing these constants updates every lead.
  */
 final class Estimate {
@@ -35,15 +34,13 @@ final class Estimate {
 	private const GRAMS = array(
 		'automatic'      => array( 150, 250 ),
 		'semi_automatic' => array( 150, 450 ),
-		'manual'         => array( 450, 600 ),
-		Fields::UNKNOWN  => array( 150, 600 ),
+		Fields::UNKNOWN  => array( 150, 450 ),
 	);
 
 	/** Multiplier by load type (missing key = 1.0). */
 	private const LOAD_FACTOR = array(
 		'light'    => 0.8,
 		'heavy'    => 1.25,
-		'unstable' => 1.25,
 	);
 
 	/** Monthly kg from which a lead counts as high volume (lower bound of the estimate). */
@@ -101,10 +98,6 @@ final class Estimate {
 			$tier = __( 'Nagy volumen – kiemelt, gyors kapcsolatfelvétel.', 'ipf-quote' );
 		} else {
 			$tier = __( 'Rendszeres vevő – havi vagy negyedéves rendelés.', 'ipf-quote' );
-		}
-
-		if ( 'manual' === $wrapping ) {
-			$tier = __( 'Kézi fóliázás: a kézi sztreccsfólia ajánlata releváns (vagy gép, ha tervezik).', 'ipf-quote' ) . ' ' . $tier;
 		}
 
 		return array(

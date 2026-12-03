@@ -32,7 +32,7 @@ final class Fields {
 				'label'    => __( 'Nagyjából hány raklapot fóliáznak egy hónapban?', 'ipf-quote' ),
 				'required' => true,
 				'help'     => __( 'Elég egy becslés: napi 5 raklap ≈ havi 100. Kis mennyiségre is szívesen adunk ajánlatot.', 'ipf-quote' ),
-				// Band edges: ~5/day (manual), ~25/day (semi-automatic payback), ~100/day (automatic line).
+				// Band edges: ~5/day (small user), ~25/day (semi-automatic payback), ~100/day (automatic line).
 				'options'  => array(
 					'under_100'   => __( '100 alatt (napi 5 alatt)', 'ipf-quote' ),
 					'100_500'     => __( '100–500 (napi 5–25)', 'ipf-quote' ),
@@ -47,7 +47,6 @@ final class Fields {
 				'options'  => array(
 					'semi_automatic' => __( 'Félautomata (forgóasztalos) géppel', 'ipf-quote' ),
 					'automatic'      => __( 'Automata soros géppel', 'ipf-quote' ),
-					'manual'         => __( 'Még nincs gépünk, kézzel fóliázunk', 'ipf-quote' ),
 					self::UNKNOWN    => __( 'Nem tudom', 'ipf-quote' ),
 				),
 			),
@@ -58,7 +57,6 @@ final class Fields {
 					'light'       => __( 'Könnyű (300 kg alatt)', 'ipf-quote' ),
 					'medium'      => __( 'Közepes (300–800 kg)', 'ipf-quote' ),
 					'heavy'       => __( 'Nehéz (800 kg felett)', 'ipf-quote' ),
-					'unstable'    => __( 'Éles sarkú vagy instabil', 'ipf-quote' ),
 					self::UNKNOWN => __( 'Nem tudom', 'ipf-quote' ),
 				),
 			),

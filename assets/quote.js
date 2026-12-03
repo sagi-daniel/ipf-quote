@@ -24,18 +24,6 @@
 			} ).observe( section );
 		}
 
-		// Hand film hint: visible without JS, with JS only when "manual" is chosen.
-		const manualHint = form.querySelector( '[data-ipf-manual]' );
-		if ( manualHint ) {
-			const syncManual = function () {
-				manualHint.hidden = 'manual' !== value( 'wrapping' );
-			};
-			form.querySelectorAll( 'input[name="wrapping"]' ).forEach( function ( radio ) {
-				radio.addEventListener( 'change', syncManual );
-			} );
-			syncManual();
-		}
-
 		form.addEventListener( 'submit', function ( event ) {
 			event.preventDefault();
 			if ( busy ) {
