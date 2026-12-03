@@ -1,19 +1,29 @@
-/* IPF Ajánlatkérő – mobile-first, theme-neutral (inherits font and colors where possible). */
+/* IPF Ajánlatkérő – mobile-first. Colors follow the iparifoliak.hu theme tokens
+ * (--primary #FDC73E, --secondary #30AC67, --black #222, --grey #F0F1F2); fonts are
+ * inherited from the theme. Focus ring and radio color stay dark for WCAG 3:1 contrast. */
+
+.ipf-quote,
+.ipf-quote-sticky {
+	--ipf-accent: #fdc73e;
+	--ipf-accent-hover: #f9b302;
+	--ipf-accent-text: #222;
+	--ipf-ink: #222;
+	--ipf-success: #30ac67;
+	--ipf-error: #b00020; /* darker than theme #dc3232: 4.5:1 on the grey background */
+	--ipf-border: #7f8388;
+	--ipf-muted: #44464a;
+	--ipf-bg: #f0f1f2;
+	--ipf-radius: 0;
+}
 
 .ipf-quote {
-	--ipf-accent: #0b5cad;
-	--ipf-accent-text: #fff;
-	--ipf-error: #b00020;
-	--ipf-border: #8a8f98;
-	--ipf-muted: #4b5563;
-	--ipf-bg: #f5f7fa;
 
 	box-sizing: border-box;
 	max-width: 40rem;
 	margin: 2rem 0;
 	padding: 1.25rem 1rem;
 	background: var(--ipf-bg);
-	border-radius: 8px;
+	border-radius: var(--ipf-radius);
 	scroll-margin-top: 5rem; /* clears typical sticky theme headers */
 }
 
@@ -96,7 +106,7 @@
 	color: inherit;
 	background: #fff;
 	border: 1px solid var(--ipf-border);
-	border-radius: 6px;
+	border-radius: var(--ipf-radius);
 }
 
 .ipf-quote__choices {
@@ -118,7 +128,7 @@
 	width: 1.25rem;
 	height: 1.25rem;
 	margin: 0;
-	accent-color: var(--ipf-accent);
+	accent-color: var(--ipf-ink);
 }
 
 .ipf-quote__consent .ipf-quote__choice {
@@ -130,7 +140,7 @@
 }
 
 .ipf-quote :focus-visible {
-	outline: 3px solid var(--ipf-accent);
+	outline: 3px solid var(--ipf-ink);
 	outline-offset: 2px;
 }
 
@@ -140,11 +150,18 @@
 	padding: 0.75rem 1.25rem;
 	font: inherit;
 	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.02em;
 	color: var(--ipf-accent-text);
 	background: var(--ipf-accent);
-	border: 0;
-	border-radius: 6px;
+	border: 2px solid transparent;
+	border-radius: var(--ipf-radius);
 	cursor: pointer;
+	transition: background-color 0.3s;
+}
+
+.ipf-quote__submit:hover {
+	background: var(--ipf-accent-hover);
 }
 
 .ipf-quote__submit[disabled] {
@@ -178,7 +195,7 @@
 .ipf-quote__success {
 	padding: 1rem;
 	background: #fff;
-	border-left: 4px solid #1e7d32;
+	border-left: 4px solid var(--ipf-success);
 	font-weight: 600;
 }
 
@@ -203,10 +220,11 @@
 	padding: 0.75rem 1rem;
 	text-align: center;
 	font-weight: 700;
+	text-transform: uppercase;
 	text-decoration: none;
-	color: #fff;
-	background: #0b5cad;
-	border-radius: 6px;
+	color: var(--ipf-accent-text);
+	background: var(--ipf-accent);
+	border-radius: var(--ipf-radius);
 	box-shadow: 0 2px 10px rgb(0 0 0 / 25%);
 }
 
