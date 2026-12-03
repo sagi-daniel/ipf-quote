@@ -16,12 +16,14 @@
 		const submitLabel = submit.textContent;
 		const sticky = document.querySelector( '.ipf-quote-sticky[href="#' + section.id + '"]' );
 		let busy = false;
+		let observer = null;
 
 		// Hide the mobile sticky CTA while the form itself is visible.
 		if ( sticky && 'IntersectionObserver' in window ) {
-			new IntersectionObserver( function ( entries ) {
+			observer = new IntersectionObserver( function ( entries ) {
 				sticky.classList.toggle( 'is-hidden', entries[ 0 ].isIntersecting );
-			} ).observe( section );
+			} );
+			observer.observe( section );
 		}
 
 		form.addEventListener( 'submit', function ( event ) {
@@ -62,6 +64,9 @@
 						onSuccess( { message: config.messages.thanks } );
 					} else if ( 422 === result.status && result.body.errors ) {
 						showErrors( result.body.errors, result.body.message );
+					} else if ( 403 === result.status ) {
+						// Our nonce or WordPress' own REST cookie check (English message): always our text.
+						showSummary( config.messages.nonce );
 					} else {
 						showSummary( ( result.body && result.body.message ) || config.messages.network );
 					}
@@ -181,6 +186,9 @@
 			success.textContent = body.message || '';
 			success.hidden = false;
 			success.focus();
+			if ( observer ) {
+				observer.disconnect(); // Otherwise scrolling would bring the CTA back.
+			}
 			if ( sticky ) {
 				sticky.classList.add( 'is-hidden' );
 			}

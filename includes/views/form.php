@@ -17,7 +17,12 @@ $uid = $view['uid'];
 	<h2 id="<?php echo esc_attr( $uid ); ?>-title" class="ipf-quote__title"><?php esc_html_e( 'Kérjen ajánlatot', 'ipf-quote' ); ?></h2>
 	<p class="ipf-quote__lead"><?php esc_html_e( 'Nem kell ismernie a fólia vastagságát – néhány egyszerű kérdés alapján kollégánk javasolja a megfelelő fóliát.', 'ipf-quote' ); ?></p>
 
-	<form class="ipf-quote__form" novalidate data-ipf-config="<?php echo esc_attr( wp_json_encode( $view['config'] ) ); ?>">
+	<noscript>
+		<p class="ipf-quote__summary"><?php esc_html_e( 'Az ajánlatkérés küldéséhez engedélyezze a JavaScriptet a böngészőjében.', 'ipf-quote' ); ?></p>
+	</noscript>
+
+	<?php // method="post": without JS the browser must never put personal data into the URL. ?>
+	<form class="ipf-quote__form" method="post" novalidate data-ipf-config="<?php echo esc_attr( wp_json_encode( $view['config'] ) ); ?>">
 		<p class="ipf-quote__product">
 			<?php esc_html_e( 'Termék:', 'ipf-quote' ); ?> <strong><?php echo esc_html( $view['product'] ); ?></strong>
 		</p>
@@ -111,6 +116,7 @@ $uid = $view['uid'];
 						<?php echo $field['required'] ? 'required' : ''; ?>
 						<?php echo 'tel' === $field['type'] ? 'inputmode="tel"' : ''; ?>
 						<?php echo 'email' === $field['type'] ? 'inputmode="email" spellcheck="false"' : ''; ?>
+						<?php echo 'phone' === $key ? 'aria-describedby="' . esc_attr( $id ) . '-hint"' : ''; ?>
 					>
 					<?php if ( 'phone' === $key ) : ?>
 						<p class="ipf-quote__hint" id="<?php echo esc_attr( $id ); ?>-hint"><?php esc_html_e( 'Ha megadja, kollégánk telefonon is egyeztet.', 'ipf-quote' ); ?></p>
