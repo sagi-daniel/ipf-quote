@@ -108,6 +108,7 @@ final class Storage {
 			'title'        => __( 'Azonosító', 'ipf-quote' ),
 			'ipf_company'  => __( 'Cég', 'ipf-quote' ),
 			'ipf_pallets'  => __( 'Raklap / hó', 'ipf-quote' ),
+			'ipf_estimate' => __( 'Becsült fólia / hó', 'ipf-quote' ),
 			'ipf_wrapping' => __( 'Fóliázás', 'ipf-quote' ),
 			'ipf_variant'  => __( 'Kivitel', 'ipf-quote' ),
 			'date'         => $columns['date'] ?? __( 'Dátum', 'ipf-quote' ),
@@ -119,6 +120,10 @@ final class Storage {
 	 * @param int    $post_id Post ID.
 	 */
 	public static function render_column( string $column, int $post_id ): void {
+		if ( 'ipf_estimate' === $column ) {
+			echo esc_html( self::estimate( $post_id )['monthly'] );
+			return;
+		}
 		$map = array(
 			'ipf_company'  => 'company',
 			'ipf_pallets'  => 'pallets',
@@ -168,6 +173,39 @@ final class Storage {
 			);
 		}
 		echo '</tbody></table>';
+
+		$estimate = self::estimate( $post->ID );
+		printf(
+			'<h3>%s</h3><table class="widefat striped"><tbody>',
+			esc_html__( 'Előkalkuláció az értékesítőnek', 'ipf-quote' )
+		);
+		foreach (
+			array(
+				__( 'Becsült fóliaigény / hó', 'ipf-quote' ) => $estimate['monthly'],
+				__( 'Becsült fóliaigény / év', 'ipf-quote' ) => $estimate['yearly'],
+				__( 'Besorolás', 'ipf-quote' )               => $estimate['tier'],
+			) as $label => $value
+		) {
+			printf( '<tr><th scope="row" style="width:30%%">%s</th><td>%s</td></tr>', esc_html( $label ), esc_html( $value ) );
+		}
+		printf(
+			'</tbody></table><p class="description">%s</p>',
+			esc_html__( 'Iparági ökölszabály alapján (gépi előnyújtással 150–250 g, előnyújtás nélkül 350–450 g, kézzel 450–600 g raklaponként). Tájékoztató érték; a pontos fogyást a tekercs mérése adja.', 'ipf-quote' )
+		);
+	}
+
+	/**
+	 * Film demand estimate for a stored request.
+	 *
+	 * @param int $post_id Post ID.
+	 * @return array{monthly: string, yearly: string, tier: string}
+	 */
+	private static function estimate( int $post_id ): array {
+		return Estimate::summary(
+			(string) get_post_meta( $post_id, '_ipf_pallets', true ),
+			(string) get_post_meta( $post_id, '_ipf_wrapping', true ),
+			(string) get_post_meta( $post_id, '_ipf_load', true )
+		);
 	}
 
 	/**

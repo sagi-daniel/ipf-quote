@@ -54,7 +54,7 @@ $uid = $view['uid'];
 		<?php endif; ?>
 
 		<fieldset class="ipf-quote__section">
-			<legend class="ipf-quote__section-title"><?php esc_html_e( 'Az Ön helyzete', 'ipf-quote' ); ?></legend>
+			<legend class="ipf-quote__section-title"><?php esc_html_e( 'Néhány adat a pontos ajánlathoz', 'ipf-quote' ); ?></legend>
 
 			<?php foreach ( $view['business'] as $key => $field ) : ?>
 				<?php
@@ -77,12 +77,15 @@ $uid = $view['uid'];
 				<?php else : ?>
 					<div class="ipf-quote__field" data-field="<?php echo esc_attr( $key ); ?>">
 						<label for="<?php echo esc_attr( $id ); ?>"><?php echo esc_html( $field['label'] ); ?> <span class="<?php echo $field['required'] ? 'ipf-quote__req' : 'ipf-quote__opt'; ?>"><?php echo esc_html( $req_text ); ?></span></label>
-						<select id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $key ); ?>"<?php echo $field['required'] ? ' required' : ''; ?>>
+						<select id="<?php echo esc_attr( $id ); ?>" name="<?php echo esc_attr( $key ); ?>"<?php echo $field['required'] ? ' required' : ''; ?><?php echo empty( $field['help'] ) ? '' : ' aria-describedby="' . esc_attr( $id ) . '-hint"'; ?>>
 							<option value=""><?php esc_html_e( 'Válasszon…', 'ipf-quote' ); ?></option>
 							<?php foreach ( $field['options'] as $value => $label ) : ?>
 								<option value="<?php echo esc_attr( $value ); ?>"><?php echo esc_html( $label ); ?></option>
 							<?php endforeach; ?>
 						</select>
+						<?php if ( ! empty( $field['help'] ) ) : ?>
+							<p class="ipf-quote__hint" id="<?php echo esc_attr( $id ); ?>-hint"><?php echo esc_html( $field['help'] ); ?></p>
+						<?php endif; ?>
 						<p class="ipf-quote__error" id="<?php echo esc_attr( $id ); ?>-error" hidden></p>
 					</div>
 				<?php endif; ?>

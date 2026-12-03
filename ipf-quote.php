@@ -23,6 +23,7 @@ define( 'IPF_QUOTE_DIR', plugin_dir_path( __FILE__ ) );
 define( 'IPF_QUOTE_URL', plugin_dir_url( __FILE__ ) );
 
 require_once IPF_QUOTE_DIR . 'includes/class-fields.php';
+require_once IPF_QUOTE_DIR . 'includes/class-estimate.php';
 require_once IPF_QUOTE_DIR . 'includes/class-storage.php';
 require_once IPF_QUOTE_DIR . 'includes/class-shortcode.php';
 require_once IPF_QUOTE_DIR . 'includes/class-rest.php';

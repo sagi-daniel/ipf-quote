@@ -65,14 +65,18 @@ final class Shortcode {
 	public static function render( $atts ): string {
 		$atts = shortcode_atts(
 			array(
-				'product'  => __( 'Gépi sztreccsfólia', 'ipf-quote' ),
+				'product'  => '',
 				'variants' => '',
 			),
 			is_array( $atts ) ? $atts : array(),
 			self::TAG
 		);
 
-		$product      = sanitize_text_field( $atts['product'] );
+		// Without a product attribute the current page (product page) title identifies the product.
+		$product = sanitize_text_field( '' !== $atts['product'] ? $atts['product'] : html_entity_decode( wp_strip_all_tags( get_the_title() ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) );
+		if ( '' === $product ) {
+			$product = __( 'Ismeretlen termék', 'ipf-quote' );
+		}
 		$variants     = Fields::parse_variants( (string) $atts['variants'] );
 		$variants_csv = implode( ',', $variants );
 

@@ -24,18 +24,20 @@ final class Fields {
 	 * Business questions (max. 3) with whitelisted options.
 	 * Option keys are stable slugs: they are stored and pushed to the dataLayer.
 	 *
-	 * @return array<string, array{label: string, required: bool, options: array<string, string>, help?: string}>
+	 * @return array<string, array{label: string, required: bool, options: array<string, string>, help?: string}> Fields with an optional help text.
 	 */
 	public static function business(): array {
 		return array(
 			'pallets'  => array(
-				'label'    => __( 'Hány raklapot fóliáznak havonta?', 'ipf-quote' ),
+				'label'    => __( 'Nagyjából hány raklapot fóliáznak egy hónapban?', 'ipf-quote' ),
 				'required' => true,
+				'help'     => __( 'Elég egy becslés: napi 5 raklap ≈ havi 100. Kis mennyiségre is szívesen adunk ajánlatot.', 'ipf-quote' ),
+				// Band edges: ~5/day (manual), ~25/day (semi-automatic payback), ~100/day (automatic line).
 				'options'  => array(
-					'under_50'  => __( '50 alatt', 'ipf-quote' ),
-					'50_200'    => __( '50–200', 'ipf-quote' ),
-					'200_1000'  => __( '200–1000', 'ipf-quote' ),
-					'1000_plus' => __( '1000 felett', 'ipf-quote' ),
+					'under_100'   => __( '100 alatt (napi 5 alatt)', 'ipf-quote' ),
+					'100_500'     => __( '100–500 (napi 5–25)', 'ipf-quote' ),
+					'500_2000'    => __( '500–2000 (napi 25–100)', 'ipf-quote' ),
+					'2000_plus'   => __( '2000 felett (napi 100 felett)', 'ipf-quote' ),
 					self::UNKNOWN => __( 'Nem tudom', 'ipf-quote' ),
 				),
 			),

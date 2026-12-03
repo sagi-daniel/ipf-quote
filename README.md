@@ -20,7 +20,7 @@ Kis WordPress-bővítmény: helyzetalapú ajánlatkérő űrlap termékoldalra, 
 ```
 | Attribútum | Alapérték | Leírás |
 |---|---|---|
-| `product` | `Gépi sztreccsfólia` | a termék neve; ez azonosítja a terméket a kérésben |
+| `product` | az oldal címe | a termék neve; ez azonosítja a terméket a kérésben. Termékoldalon elhagyható. |
 | `variants` | üres | választható kivitelek vesszővel elválasztva (legfeljebb 6); üresen a kivitelválasztó nem jelenik meg |
 
 A CSS és a JS csak azon az oldalon töltődik be, ahol a shortcode szerepel.
@@ -28,13 +28,16 @@ A CSS és a JS csak azon az oldalon töltődik be, ahol a shortcode szerepel.
 ## Mezők és döntések
 - **Kapcsolattartás:** név*, cégnév*, e-mail*, telefon (nem kötelező; visszahíváshoz).
 - **3 üzleti adat:**
-  - havi raklapszám-sáv* (értékbecslés);
+  - havi raklapszám-sáv* (100 alatt / 100–500 / 500–2000 / 2000 felett, napi bontással is; a határok kb. a kézi fóliázás, a félautomata gép megtérülése és az automata sor szintjén);
   - a fóliázás módja* (a gép típusa → a fólia típusa);
   - a rakomány jellege (vastagság/előnyújtás).
 
   Mindegyikben van **„Nem tudom”** opció. Ha a raklapszámra vagy a gépre „Nem tudom” a válasz, a sikerüzenet szaktanácsadói visszahívást ígér.
 - **Kivitel:** nem kötelező, a „Mindegy, javaslatot kérek” van alapból kiválasztva. Ez a termékazonosítás része, nem üzleti adat.
 - **Szabad szöveges „Megjegyzés” mező szándékosan nincs:** a feladat 2–3 strukturált adatot kér, és a szabad szöveg a spam fő csatornája.
+
+## Előkalkuláció az értékesítőnek (csak admin)
+A válaszokból becsült havi és éves fóliaigény (kg) és besorolás: *alkalmi vevő* / *rendszeres* / *nagy volumen* / *visszahívás szükséges*. Iparági ökölszabály: előnyújtós gépnél 150–250 g, előnyújtás nélkül 350–450 g, kézi fóliázásnál 450–600 g raklaponként; nehéz vagy éles sarkú rakománynál ×1,25, könnyűnél ×0,8. A 100 kg-os minimum alatti igény **nem esik ki**: „alkalmi vevő” besorolást kap, mert évente egyszer is vásárolhat. Az értékek az `includes/class-estimate.php` konstansaiban hangolhatók, és az értékesítéssel validálandók; a látogató ebből semmit nem lát.
 
 ## Működés
 | Réteg | Megoldás |
@@ -56,7 +59,7 @@ A CSS és a JS csak azon az oldalon töltődik be, ahol a shortcode szerepel.
 3. Várt eredmény:
    - a gomb „Küldés folyamatban…” feliratra vált és letiltódik;
    - utána a zöld sikerüzenetben megjelenik az azonosító (pl. `IPF-2026-000123`).
-4. **Tárolt adat:** Admin → **Ajánlatkérések**. A listában látszik a cég, a raklapszám, a fóliázás módja és a kivitel; a sorra kattintva az összes adat.
+4. **Tárolt adat:** Admin → **Ajánlatkérések**. A listában látszik a cég, a raklapszám, a becsült havi fóliaigény, a fóliázás módja és a kivitel; a sorra kattintva az összes adat és az **előkalkuláció** (becsült kg/hó, kg/év, besorolás).
 5. **Mérési esemény:** a böngészőkonzolban `dataLayer` → az utolsó elem `quote_request_submitted`. Név, e-mail, telefon és cégnév nincs benne.
 
 ### Hibás beküldés
