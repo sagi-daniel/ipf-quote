@@ -217,7 +217,7 @@ final class Storage {
 	private static function display_value( string $key, string $value ): string {
 		return match ( $key ) {
 			'pallets', 'wrapping', 'load' => '' === $value ? '' : Fields::option_label( $key, $value ),
-			'variant'                     => Fields::VARIANT_ANY === $value ? __( 'Mindegy, javaslatot kér', 'ipf-quote' ) : $value,
+			'variant'                     => Fields::VARIANT_ANY === $value ? __( 'Nem tudja (javaslatot kér)', 'ipf-quote' ) : $value,
 			'callback'                    => '1' === $value ? __( 'Igen', 'ipf-quote' ) : __( 'Nem', 'ipf-quote' ),
 			default                       => $value,
 		};

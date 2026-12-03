@@ -15,7 +15,7 @@ $uid = $view['uid'];
 ?>
 <section id="<?php echo esc_attr( $view['anchor'] ); ?>" class="ipf-quote" aria-labelledby="<?php echo esc_attr( $uid ); ?>-title">
 	<h2 id="<?php echo esc_attr( $uid ); ?>-title" class="ipf-quote__title"><?php esc_html_e( 'Kérjen ajánlatot', 'ipf-quote' ); ?></h2>
-	<p class="ipf-quote__lead"><?php esc_html_e( 'Nem kell ismernie a fólia vastagságát – a helyzete alapján kollégánk javasol megoldást.', 'ipf-quote' ); ?></p>
+	<p class="ipf-quote__lead"><?php esc_html_e( 'Nem kell ismernie a fólia vastagságát – néhány egyszerű kérdés alapján kollégánk javasolja a megfelelő fóliát.', 'ipf-quote' ); ?></p>
 
 	<form class="ipf-quote__form" novalidate data-ipf-config="<?php echo esc_attr( wp_json_encode( $view['config'] ) ); ?>">
 		<p class="ipf-quote__product">
@@ -38,16 +38,16 @@ $uid = $view['uid'];
 			<fieldset class="ipf-quote__field ipf-quote__group" data-field="variant">
 				<legend><?php esc_html_e( 'Kivitel', 'ipf-quote' ); ?> <span class="ipf-quote__opt"><?php esc_html_e( '(nem kötelező)', 'ipf-quote' ); ?></span></legend>
 				<div class="ipf-quote__choices ipf-quote__choices--inline">
-					<label class="ipf-quote__choice">
-						<input type="radio" name="variant" value="<?php echo esc_attr( Fields::VARIANT_ANY ); ?>" checked>
-						<span><?php esc_html_e( 'Mindegy, javaslatot kérek', 'ipf-quote' ); ?></span>
-					</label>
 					<?php foreach ( $view['variants'] as $slug => $label ) : ?>
 						<label class="ipf-quote__choice">
 							<input type="radio" name="variant" value="<?php echo esc_attr( $slug ); ?>">
 							<span><?php echo esc_html( $label ); ?></span>
 						</label>
 					<?php endforeach; ?>
+					<label class="ipf-quote__choice">
+						<input type="radio" name="variant" value="<?php echo esc_attr( Fields::VARIANT_ANY ); ?>" checked>
+						<span><?php esc_html_e( 'Nem tudom', 'ipf-quote' ); ?></span>
+					</label>
 				</div>
 				<p class="ipf-quote__error" id="<?php echo esc_attr( $uid ); ?>-variant-error" hidden></p>
 			</fieldset>
