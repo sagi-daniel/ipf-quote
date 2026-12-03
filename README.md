@@ -82,6 +82,8 @@ curl -i -X POST "<URL>/wp-json/ipf-quote/v1/request" -F ipf_nonce=<NONCE> -F pro
 # Honeypot kitöltve → 200 {"ok":true}, nincs rekord
 curl -i -X POST "<URL>/wp-json/ipf-quote/v1/request" -F ipf_nonce=<NONCE> -F ipf_website=spam
 ```
+Windows alatt (Git Bash) a curl az ékezetes parancssori értékeket nem UTF-8-ként küldi, ezért az aláírás nem egyezik → 422. Ilyenkor az ékezetes értékeket fájlból kell küldeni (`-F "product=<product.txt"`), vagy a böngésző konzoljából `fetch`-csel tesztelni.
+
 Ha a névbe `<script>alert(1)</script>` kerül, a szerver kiszedi a tageket, az adminban pedig escape-elt szövegként jelenik meg.
 
 ### Mobil és billentyűzet

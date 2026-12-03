@@ -14,7 +14,13 @@
 	padding: 1.25rem 1rem;
 	background: var(--ipf-bg);
 	border-radius: 8px;
-	scroll-margin-top: 1rem;
+	scroll-margin-top: 5rem; /* clears typical sticky theme headers */
+}
+
+/* Error focus scrolls to the field: keep it clear of a sticky header too. */
+.ipf-quote input,
+.ipf-quote select {
+	scroll-margin-top: 6rem;
 }
 
 .ipf-quote *,
