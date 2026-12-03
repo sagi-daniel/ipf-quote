@@ -1,0 +1,243 @@
+<?php
+/**
+ * Field definitions, whitelists and server-side validation in one place.
+ *
+ * @package IPF_Quote
+ */
+
+namespace IPF_Quote;
+
+defined( 'ABSPATH' ) || exit;
+
+/**
+ * Single source of truth for the quote form fields.
+ */
+final class Fields {
+
+	/** Value used when the visitor does not pick a specific product variant. */
+	public const VARIANT_ANY = 'any';
+
+	/** Option value meaning "I don't know". */
+	public const UNKNOWN = 'unknown';
+
+	/**
+	 * Business questions (max. 3) with whitelisted options.
+	 * Option keys are stable slugs: they are stored and pushed to the dataLayer.
+	 *
+	 * @return array<string, array{label: string, required: bool, options: array<string, string>, help?: string}>
+	 */
+	public static function business(): array {
+		return array(
+			'pallets'  => array(
+				'label'    => __( 'Hány raklapot fóliáznak havonta?', 'ipf-quote' ),
+				'required' => true,
+				'options'  => array(
+					'under_50'  => __( '50 alatt', 'ipf-quote' ),
+					'50_200'    => __( '50–200', 'ipf-quote' ),
+					'200_1000'  => __( '200–1000', 'ipf-quote' ),
+					'1000_plus' => __( '1000 felett', 'ipf-quote' ),
+					self::UNKNOWN => __( 'Nem tudom', 'ipf-quote' ),
+				),
+			),
+			'wrapping' => array(
+				'label'    => __( 'Hogyan fóliáznak most?', 'ipf-quote' ),
+				'required' => true,
+				'options'  => array(
+					'semi_automatic' => __( 'Félautomata (forgóasztalos) géppel', 'ipf-quote' ),
+					'automatic'      => __( 'Automata soros géppel', 'ipf-quote' ),
+					'manual'         => __( 'Még nincs gépünk, kézzel fóliázunk', 'ipf-quote' ),
+					self::UNKNOWN    => __( 'Nem tudom', 'ipf-quote' ),
+				),
+			),
+			'load'     => array(
+				'label'    => __( 'Milyen a rakomány?', 'ipf-quote' ),
+				'required' => false,
+				'options'  => array(
+					'light'       => __( 'Könnyű (300 kg alatt)', 'ipf-quote' ),
+					'medium'      => __( 'Közepes (300–800 kg)', 'ipf-quote' ),
+					'heavy'       => __( 'Nehéz (800 kg felett)', 'ipf-quote' ),
+					'unstable'    => __( 'Éles sarkú vagy instabil', 'ipf-quote' ),
+					self::UNKNOWN => __( 'Nem tudom', 'ipf-quote' ),
+				),
+			),
+		);
+	}
+
+	/**
+	 * Contact fields.
+	 *
+	 * @return array<string, array{label: string, required: bool, type: string, autocomplete: string, maxlength: int}>
+	 */
+	public static function contact(): array {
+		return array(
+			'name'    => array(
+				'label'        => __( 'Név', 'ipf-quote' ),
+				'required'     => true,
+				'type'         => 'text',
+				'autocomplete' => 'name',
+				'maxlength'    => 100,
+			),
+			'company' => array(
+				'label'        => __( 'Cégnév', 'ipf-quote' ),
+				'required'     => true,
+				'type'         => 'text',
+				'autocomplete' => 'organization',
+				'maxlength'    => 150,
+			),
+			'email'   => array(
+				'label'        => __( 'E-mail-cím', 'ipf-quote' ),
+				'required'     => true,
+				'type'         => 'email',
+				'autocomplete' => 'email',
+				'maxlength'    => 150,
+			),
+			'phone'   => array(
+				'label'        => __( 'Telefonszám', 'ipf-quote' ),
+				'required'     => false,
+				'type'         => 'tel',
+				'autocomplete' => 'tel',
+				'maxlength'    => 30,
+			),
+		);
+	}
+
+	/**
+	 * Human readable error messages, shared by the server and the client-side pre-check.
+	 *
+	 * @return array<string, string>
+	 */
+	public static function messages(): array {
+		return array(
+			'pallets'       => __( 'Válassza ki a havi raklapszámot – ha nem tudja, a „Nem tudom” is jó.', 'ipf-quote' ),
+			'wrapping'      => __( 'Válassza ki, hogyan fóliáznak most – ha nem tudja, a „Nem tudom” is jó.', 'ipf-quote' ),
+			'load'          => __( 'Érvénytelen választás.', 'ipf-quote' ),
+			'variant'       => __( 'Érvénytelen kivitel.', 'ipf-quote' ),
+			'name'          => __( 'Adja meg a nevét.', 'ipf-quote' ),
+			'company'       => __( 'Adja meg a cég nevét.', 'ipf-quote' ),
+			'email'         => __( 'Adja meg az e-mail-címét.', 'ipf-quote' ),
+			'email_invalid' => __( 'Az e-mail-cím formátuma nem megfelelő (pl. nev@ceg.hu).', 'ipf-quote' ),
+			'phone_invalid' => __( 'A telefonszám csak számjegyet, szóközt és + ( ) - / jelet tartalmazhat.', 'ipf-quote' ),
+			'no_url'        => __( 'Ebben a mezőben ne adjon meg webcímet.', 'ipf-quote' ),
+			'too_long'      => __( 'A megadott szöveg túl hosszú.', 'ipf-quote' ),
+			'consent'       => __( 'Az ajánlatkéréshez fogadja el az adatkezelési tájékoztatót.', 'ipf-quote' ),
+			'summary'       => __( 'Kérjük, javítsa a megjelölt mezőket.', 'ipf-quote' ),
+			'context'       => __( 'Az űrlap adatai sérültek. Kérjük, töltse újra az oldalt.', 'ipf-quote' ),
+			'nonce'         => __( 'A munkamenet lejárt. Kérjük, töltse újra az oldalt, és küldje el ismét.', 'ipf-quote' ),
+			'network'       => __( 'A küldés nem sikerült. Az adatai megmaradtak – kérjük, próbálja újra.', 'ipf-quote' ),
+			'thanks'        => __( 'Köszönjük, ajánlatkérését megkaptuk.', 'ipf-quote' ),
+		);
+	}
+
+	/**
+	 * Parses the shortcode `variants` attribute into slug => label pairs.
+	 *
+	 * @param string $csv Comma separated labels, e.g. "Natúr,Fekete,Kék".
+	 * @return array<string, string>
+	 */
+	public static function parse_variants( string $csv ): array {
+		$variants = array();
+		foreach ( explode( ',', $csv ) as $label ) {
+			$label = sanitize_text_field( $label );
+			$slug  = sanitize_title( $label );
+			if ( '' !== $slug && self::VARIANT_ANY !== $slug ) {
+				$variants[ $slug ] = $label;
+			}
+		}
+		return array_slice( $variants, 0, 6, true );
+	}
+
+	/**
+	 * Validates untrusted input against the whitelists.
+	 *
+	 * @param array<string, mixed>  $input    Raw request values.
+	 * @param array<string, string> $variants Allowed variants (slug => label).
+	 * @return array{data: array<string, string>, errors: array<string, string>}
+	 */
+	public static function validate( array $input, array $variants ): array {
+		$messages = self::messages();
+		$data     = array();
+		$errors   = array();
+
+		$text = static fn( string $key ): string => isset( $input[ $key ] ) && is_scalar( $input[ $key ] )
+			? trim( sanitize_text_field( (string) $input[ $key ] ) )
+			: '';
+
+		// Business questions: strict whitelist.
+		foreach ( self::business() as $key => $field ) {
+			$value = $text( $key );
+			if ( '' === $value ) {
+				if ( $field['required'] ) {
+					$errors[ $key ] = $messages[ $key ];
+				}
+				$data[ $key ] = '';
+				continue;
+			}
+			if ( ! array_key_exists( $value, $field['options'] ) ) {
+				$errors[ $key ] = $field['required'] ? $messages[ $key ] : $messages['load'];
+				continue;
+			}
+			$data[ $key ] = $value;
+		}
+
+		// Product variant: only values offered by the signed shortcode context.
+		$variant = $text( 'variant' );
+		if ( '' === $variant || self::VARIANT_ANY === $variant || empty( $variants ) ) {
+			$data['variant'] = empty( $variants ) ? '' : self::VARIANT_ANY;
+		} elseif ( array_key_exists( $variant, $variants ) ) {
+			$data['variant'] = $variant;
+		} else {
+			$errors['variant'] = $messages['variant'];
+		}
+
+		// Contact fields.
+		foreach ( self::contact() as $key => $field ) {
+			$value = 'email' === $key ? sanitize_email( $text( $key ) ) : $text( $key );
+
+			if ( '' === $value ) {
+				if ( $field['required'] ) {
+					$errors[ $key ] = 'email' === $key && '' !== $text( $key ) ? $messages['email_invalid'] : $messages[ $key ];
+				}
+				$data[ $key ] = '';
+				continue;
+			}
+			if ( mb_strlen( $value ) > $field['maxlength'] ) {
+				$errors[ $key ] = $messages['too_long'];
+				continue;
+			}
+			if ( 'email' === $key && ! is_email( $value ) ) {
+				$errors[ $key ] = $messages['email_invalid'];
+				continue;
+			}
+			if ( 'phone' === $key && ! preg_match( '/^\+?[0-9 ()\/-]{6,30}$/', $value ) ) {
+				$errors[ $key ] = $messages['phone_invalid'];
+				continue;
+			}
+			if ( in_array( $key, array( 'name', 'company' ), true ) && preg_match( '#(https?://|www\.)#i', $value ) ) {
+				$errors[ $key ] = $messages['no_url'];
+				continue;
+			}
+			$data[ $key ] = $value;
+		}
+
+		// Consent must be exactly "1".
+		if ( '1' !== $text( 'consent' ) ) {
+			$errors['consent'] = $messages['consent'];
+		}
+
+		return array(
+			'data'   => $data,
+			'errors' => $errors,
+		);
+	}
+
+	/**
+	 * Label for a stored option slug (admin display).
+	 *
+	 * @param string $field Field key.
+	 * @param string $value Stored slug.
+	 */
+	public static function option_label( string $field, string $value ): string {
+		$business = self::business();
+		return $business[ $field ]['options'][ $value ] ?? $value;
+	}
+}

@@ -1,0 +1,103 @@
+# IPF Ajánlatkérő (`ipf-quote`)
+
+Kis WordPress-bővítmény: helyzetalapú ajánlatkérő űrlap termékoldalra, shortcode-dal.
+
+**Miért így?** A paramétereket nem ismerő, raklapos vevő a saját helyzetét tudja (havi raklapszám, a fóliázás módja, a rakomány), nem a fólia vastagságát. Ezért az űrlap ezekre kérdez, „Nem tudom” opcióval, és a termékadatok mellett, modal nélkül jelenik meg.
+**Az éles oldalon** a szekció a műszaki adatok után kerül, a meglévő „Árajánlat kérés” gomb és mobilon egy rögzített gomb is ide görget, a két mostani popup-űrlap helyett.
+
+## Követelmények
+- WordPress ≥ 6.5, PHP ≥ 8.1. Fejlesztve és tesztelve itt: **WordPress 7.1.3, PHP 8.5.12** (LocalWP, nginx 1.26, MySQL 8.4).
+- Nincs külső függőség és build lépés.
+
+## Telepítés
+1. Másold az `ipf-quote` mappát a `wp-content/plugins/` alá.
+2. Bővítmények → **IPF Ajánlatkérő** → Aktiválás.
+3. Hozz létre egy oldalt (pl. „Gépi sztreccsfóliák – teszt”), és illeszd be a shortcode-ot.
+
+## Shortcode
+```
+[ipf_ajanlatkeres product="Gépi sztreccsfólia" variants="Natúr,Fekete,Kék"]
+```
+| Attribútum | Alapérték | Leírás |
+|---|---|---|
+| `product` | `Gépi sztreccsfólia` | a termék neve; ez azonosítja a terméket a kérésben |
+| `variants` | üres | választható kivitelek vesszővel elválasztva (legfeljebb 6); üresen a kivitelválasztó nem jelenik meg |
+
+A CSS és a JS csak azon az oldalon töltődik be, ahol a shortcode szerepel.
+
+## Mezők és döntések
+- **Kapcsolattartás:** név*, cégnév*, e-mail*, telefon (nem kötelező; visszahíváshoz).
+- **3 üzleti adat:**
+  - havi raklapszám-sáv* (értékbecslés);
+  - a fóliázás módja* (a gép típusa → a fólia típusa);
+  - a rakomány jellege (vastagság/előnyújtás).
+
+  Mindegyikben van **„Nem tudom”** opció. Ha a raklapszámra vagy a gépre „Nem tudom” a válasz, a sikerüzenet szaktanácsadói visszahívást ígér.
+- **Kivitel:** nem kötelező, a „Mindegy, javaslatot kérek” van alapból kiválasztva. Ez a termékazonosítás része, nem üzleti adat.
+- **Szabad szöveges „Megjegyzés” mező szándékosan nincs:** a feladat 2–3 strukturált adatot kér, és a szabad szöveg a spam fő csatornája.
+
+## Működés
+| Réteg | Megoldás |
+|---|---|
+| Frontend | `assets/quote.js` (vanilla JS, `fetch`), `assets/quote.css` (mobile-first) |
+| Végpont | `POST /wp-json/ipf-quote/v1/request` (`includes/class-rest.php`) |
+| Kérésellenőrzés | saját nonce (`ipf_quote_submit`) a végponton → hibás vagy hiányzó nonce esetén **403**; a JS a `wp_rest` nonce-ot is küldi (`X-WP-Nonce`), hogy bejelentkezett felhasználónál se vesszen el a munkamenet |
+| Termékkontextus | a termék és a kivitellista HMAC-aláírással megy át; a szerver csak az aláírt listából fogad el kivitelt |
+| Validálás | `includes/class-fields.php`: whitelist a választós mezőkre, `sanitize_*`, `is_email`, a telefon mintája, webcím tiltva a névben és a cégnévben, a hozzájárulásnál szigorúan `1` → hibánál **422** mezőszintű magyar üzenetekkel |
+| Tárolás | privát CPT (`ipf_quote`), az adatok meta mezőkben; azonosító: **`IPF-ÉÉÉÉ-NNNNNN`** (a post ID-ből) → **201** `{ ref, callback, message }` |
+| Kimenet | késői escape (`esc_html`, `esc_attr`, `esc_url`); a válasz nem tükrözi vissza a nyers bemenetet |
+| Spamvédelem | honeypot mező: ha kitöltik, a szerver csendes **200**-zal válaszol, nem ment, és mérési esemény sem keletkezik |
+
+## Kipróbálás
+
+### Sikeres beküldés
+1. Nyisd meg a tesztoldalt kijelentkezve (vagy privát ablakban).
+2. Töltsd ki kitalált adatokkal (pl. *Teszt Elek, Próba Kft., teszt@pelda.hu*), fogadd el az adatkezelést, majd küldd el.
+3. Várt eredmény:
+   - a gomb „Küldés folyamatban…” feliratra vált és letiltódik;
+   - utána a zöld sikerüzenetben megjelenik az azonosító (pl. `IPF-2026-000123`).
+4. **Tárolt adat:** Admin → **Ajánlatkérések**. A listában látszik a cég, a raklapszám, a fóliázás módja és a kivitel; a sorra kattintva az összes adat.
+5. **Mérési esemény:** a böngészőkonzolban `dataLayer` → az utolsó elem `quote_request_submitted`. Név, e-mail, telefon és cégnév nincs benne.
+
+### Hibás beküldés
+- Üres űrlap elküldése → összegző hibaüzenet, mezőszintű hibák, a fókusz az első hibás mezőre kerül, és nincs mérési esemény.
+- Rossz e-mail (`nem-email`) → „Az e-mail-cím formátuma nem megfelelő…”.
+- A hozzájárulás nélkül → a hozzájárulásra vonatkozó hibaüzenet.
+- Hálózati hiba (DevTools → Network → Offline) → általános hibaüzenet, a kitöltött adatok megmaradnak, újrapróbálható.
+
+### Manipulált kérések (DevTools vagy curl)
+Az `<URL>` és a `<NONCE>` / `<SIG>` értékét a tesztoldal forrásából (a rejtett mezőkből) kell kimásolni.
+```bash
+# Hibás nonce → 403
+curl -i -X POST "<URL>/wp-json/ipf-quote/v1/request" -F ipf_nonce=rossz -F product="Gépi sztreccsfólia"
+
+# Nem whitelistelt érték → 422, errors.pallets
+curl -i -X POST "<URL>/wp-json/ipf-quote/v1/request" -F ipf_nonce=<NONCE> -F product="Gépi sztreccsfólia" \
+  -F variants="Natúr,Fekete,Kék" -F sig=<SIG> -F pallets=9999 -F wrapping=automatic \
+  -F name=Teszt -F company=Teszt -F email=teszt@pelda.hu -F consent=1
+
+# Hamisított termék / kivitellista → 422 (ipf_quote_invalid_context)
+curl -i -X POST "<URL>/wp-json/ipf-quote/v1/request" -F ipf_nonce=<NONCE> -F product="Más termék" -F sig=<SIG>
+
+# Honeypot kitöltve → 200 {"ok":true}, nincs rekord
+curl -i -X POST "<URL>/wp-json/ipf-quote/v1/request" -F ipf_nonce=<NONCE> -F ipf_website=spam
+```
+Ha a névbe `<script>alert(1)</script>` kerül, a szerver kiszedi a tageket, az adminban pedig escape-elt szövegként jelenik meg.
+
+### Mobil és billentyűzet
+- DevTools → eszközemuláció, **360 px**: egy oszlop, nincs vízszintes görgetés, legalább 44 px-es érintési célok. Lent a rögzített „Ajánlatot kérek” gomb az űrlaphoz görget, és eltűnik, amikor az űrlap látszik.
+- Csak billentyűzettel (Tab / Shift+Tab / Space / nyilak / Enter) végig kitölthető és elküldhető; a fókusz minden elemen látható.
+
+## Ismert korlátok – ami az éles használathoz még hiányzik
+- **Spamvédelem:** csak honeypot. Élesbe kell még:
+  - időcsapda (aláírt token, legalább 3 mp);
+  - rate limit IP-re és e-mailre;
+  - Cloudflare Turnstile, csak az űrlap érintésekor betöltve;
+  - WAF-szabály a végpontra;
+  - az ismétlődő beküldések kiszűrése.
+- **Nonce és oldalcache:** a nonce a renderelt HTML-ben van. Az éles oldal 7 napos LiteSpeed-cache-e mellett a nonce lejár (12–24 óra) → 403 („A munkamenet lejárt…”). Élesben a nonce-ot az űrlap első érintésekor frissen kell lekérni, vagy az oldalt ki kell zárni a cache-ből.
+- **Nincs értesítés és integráció:** nincs e-mail az értékesítőnek, nincs visszaigazolás a látogatónak, nincs CRM/webhook (a feladat szerint szándékosan).
+- **Adatkezelés:** az adatkezelési tájékoztató linkje a WP adatvédelmi oldalából jön (ha be van állítva). Adatmegőrzési idő és automatikus törlés nincs. A bővítmény eltávolításakor **az adatok megmaradnak** (üzleti adatok – tudatos döntés).
+- **Analitika:** a `dataLayer`-esemény elkészül, de GTM/GA4 nincs bekötve; élesben a meglévő Consent Mode szerint kell kezelni.
+- **Fordítás:** a forrásnyelv magyar (`ipf-quote` text domain); fordítási fájl nincs.
+- **Kódstílus:** WPCS szerint készült, de PHPCS nem futott (nincs telepítve); csak `php -l` (8.1, 8.5) és egy validációs egységteszt.
