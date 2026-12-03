@@ -103,6 +103,10 @@ final class Estimate {
 			$tier = __( 'Rendszeres vevő – havi vagy negyedéves rendelés.', 'ipf-quote' );
 		}
 
+		if ( 'manual' === $wrapping ) {
+			$tier = __( 'Kézi fóliázás: a kézi sztreccsfólia ajánlata releváns (vagy gép, ha tervezik).', 'ipf-quote' ) . ' ' . $tier;
+		}
+
 		return array(
 			'monthly' => self::format_range( $min, $max ),
 			'yearly'  => self::format_range( $min * 12, $yearly_max ),

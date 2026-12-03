@@ -72,6 +72,13 @@ $uid = $view['uid'];
 								</label>
 							<?php endforeach; ?>
 						</div>
+						<?php if ( '' !== $view['manual_url'] ) : ?>
+							<p class="ipf-quote__hint ipf-quote__manual" data-ipf-manual aria-live="polite">
+								<?php esc_html_e( 'Kézi fóliázáshoz a kézi sztreccsfólia való:', 'ipf-quote' ); ?>
+								<a href="<?php echo esc_url( $view['manual_url'] ); ?>"><?php esc_html_e( 'nézze meg a kézi fóliáinkat', 'ipf-quote' ); ?></a>.
+								<?php esc_html_e( 'Ha gépet terveznek, küldje el így a kérést, és segítünk választani.', 'ipf-quote' ); ?>
+							</p>
+						<?php endif; ?>
 						<p class="ipf-quote__error" id="<?php echo esc_attr( $id ); ?>-error" hidden></p>
 					</fieldset>
 				<?php else : ?>

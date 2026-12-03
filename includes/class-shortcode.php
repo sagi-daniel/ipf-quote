@@ -65,8 +65,9 @@ final class Shortcode {
 	public static function render( $atts ): string {
 		$atts = shortcode_atts(
 			array(
-				'product'  => '',
-				'variants' => '',
+				'product'    => '',
+				'variants'   => '',
+				'manual_url' => '', // Hand stretch film page, offered when "we wrap by hand" is chosen.
 			),
 			is_array( $atts ) ? $atts : array(),
 			self::TAG
@@ -100,6 +101,7 @@ final class Shortcode {
 				'product'   => $product,
 			),
 			'privacy_url'  => get_privacy_policy_url(),
+			'manual_url'   => esc_url_raw( (string) $atts['manual_url'] ),
 			'business'     => Fields::business(),
 			'contact'      => Fields::contact(),
 		);
